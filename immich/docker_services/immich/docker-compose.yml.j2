@@ -8,6 +8,7 @@ services:
       # Do not edit the next line. If you want to change the media storage location on your system, edit the value of UPLOAD_LOCATION in the .env file
       - ${UPLOAD_LOCATION}:/usr/src/app/upload
       - /etc/localtime:/etc/localtime:ro
+      - ./cache:/cache
     env_file:
       - .env
     ports:
@@ -30,7 +31,7 @@ services:
   database:
     container_name: immich_postgres
     user: "1000:1000"
-    image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0
     env_file:
       - .env
     environment:
